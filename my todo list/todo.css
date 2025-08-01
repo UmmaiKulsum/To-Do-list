@@ -1,0 +1,107 @@
+body {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background: linear-gradient(to right, #6a11cb, #2575fc);
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.container {
+  background: white;
+  margin: 30px;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  max-width: 1000px;
+  width: 100%;
+}
+
+h2 {
+  text-align: center;
+  color: #6a11cb;
+  margin-bottom: 15px;
+}
+
+.input-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.input-section input,
+.input-section select {
+  flex: 1 1 120px;
+  padding: 8px;
+  font-size: 14px;
+  border: 2px solid #6a11cb;
+  border-radius: 8px;
+  outline: none;
+}
+
+#addBtn {
+  background: #6a11cb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+#addBtn:hover {
+  background: #2575fc;
+}
+
+.table-responsive {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 8px 10px;
+  text-align: center;
+  border-bottom: 1px solid #ddd;
+}
+
+th {
+  background: #6a11cb;
+  color: white;
+}
+
+.priority-High { color: red; font-weight: bold; }
+.priority-Medium { color: orange; }
+.priority-Low { color: green; }
+
+.status-pending { color: #ff9800; }
+.status-completed { color: green; font-weight: bold; }
+
+.action-btn {
+  border: none;
+  cursor: pointer;
+  margin: 0 2px;
+  padding: 4px 6px;
+  border-radius: 5px;
+}
+
+.edit-btn {
+  background: #4caf50;
+  color: white;
+}
+
+.delete-btn {
+  background: #f44336;
+  color: white;
+}
+
+@media(max-width: 600px) {
+  .input-section input, .input-section select, #addBtn {
+    flex: 1 1 100%;
+  }
+}

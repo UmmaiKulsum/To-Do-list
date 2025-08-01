@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> TASK TRACKER</title>
+  <style>
+    body {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background: linear-gradient(to right, #c69df3, #a4c3f8);
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.container {
+  background: rgb(247, 205, 218);
+  margin: 30px;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  max-width: 1000px;
+  width: 100%;
+  height: 300px;
+}
+
+h2 {
+  text-align: center;
+  color: #040c0b;
+  margin-bottom: 15px;
+}
+
+.input-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.input-section input,
+.input-section select {
+  flex: 1 1 120px;
+  padding: 8px;
+  font-size: 14px;
+  border: 2.5px solid #0e0d08;
+  border-radius: 10px;
+  outline: 2px;
+}
+
+#addBtn {
+  background: #09c528;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+#addBtn:hover {
+  background:  #1df541;
+  transform: scale(1.1);
+  color : black;
+}
+
+.table-responsive {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 8px 10px;
+  text-align: center;
+  border : 1.5px solid #080808;
+
+}
+
+th {
+  background: #ffffff;
+  color: rgb(0, 0, 0);
+  border-collapse: collapse;
+  
+}
+
+/*.priority-High { color: red; font-weight: bold; }
+.priority-Medium { color: orange; }
+.priority-Low { color: green; }
+
+.status-pending { color: #ff9800; }
+.status-completed { color: green; font-weight: bold; }*/
+
+.action-btn {
+  border: none;
+  cursor: pointer;
+  margin: 0 2px;
+  padding: 4px 6px;
+  border-radius: 5px;
+}
+
+.edit-btn {
+  background: #ff9100f6;
+  color: white; 
+}
+
+.edit-btn:hover{
+    background-color:  #ffa530f6;
+    color: black;
+    transform: scale(1.1);
+
+}
+
+.delete-btn {
+  background: #f44336;
+  color: white;
+}
+
+.delete-btn:hover{
+    background-color:   #ff4e41;
+    color: black;
+    transform: scale(1.1);
+}
+
+@media(max-width: 600px) {
+  .input-section input, .input-section select, #addBtn {
+    flex: 1 1 100%;
+  }
+}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>  TASK TRACKER</h2>
+    <div class="input-section">
+      <input type="text" id="taskName" placeholder="Task name" />
+      <input type="date" id="startDate" />
+      <input type="date" id="dueDate" />
+      <select id="priority">
+        <option value="Low">Low</option>
+        <option value="Medium" selected>Medium</option>
+        <option value="High">High</option>
+      </select>
+      <select id="status">
+        <option value="To do">To Do</option>
+        <option value="In Progress">In Progress</option>
+         <option value="Done">Done</option>
+         </select>
+      <button id="addBtn">Add Task</button>
+    </div>
+    <div class="table-responsive">
+
+      <table id="taskTable">
+        <thead>
+          <tr>
+            <th>Task</th>
+            <th>Start Date</th>
+            <th>Due Date</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Tasks will appear here -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <script>
+    const addBtn = document.getElementById('addBtn');
+const taskTable = document.querySelector('#taskTable tbody');
+
+addBtn.addEventListener('click', addTask);
+
+function addTask() {
+  const name = document.getElementById('taskName').value.trim();
+  const start = document.getElementById('startDate').value;
+  const due = document.getElementById('dueDate').value;
+  const priority = document.getElementById('priority').value;
+
+  if (!name || !start || !due) {
+    alert('Please fill all fields.');
+    return;
+  }
+
+  const row = document.createElement('tr');
+
+  row.innerHTML = `
+    <td>${name}</td>
+    <td>${start}</td>
+    <td>${due}</td>
+    <td class="priority-${priority}">${priority}</td>
+    <td class="status-pending">Pending</td>
+    <td>
+      <button class="action-btn edit-btn">Edit</button>
+      <button class="action-btn delete-btn">Delete</button>
+    </td>
+  `;
+
+  const editBtn = row.querySelector('.edit-btn');
+  const deleteBtn = row.querySelector('.delete-btn');
+  const statusCell = row.querySelector('td:nth-child(5)');
+
+  row.addEventListener('click', (e) => {
+    if(e.target === statusCell){
+      if(statusCell.textContent === 'Pending'){
+        statusCell.textContent = 'Completed';
+        statusCell.className = 'status-completed';
+      } else {
+        statusCell.textContent = 'Pending';
+        statusCell.className = 'status-pending';
+      }
+    }
+  });
+
+  editBtn.addEventListener('click', () => editTask(row));
+  deleteBtn.addEventListener('click', () => row.remove());
+
+  taskTable.appendChild(row);
+
+  // Clear inputs
+  document.getElementById('taskName').value = '';
+  document.getElementById('startDate').value = '';
+  document.getElementById('dueDate').value = '';
+  document.getElementById('priority').value = 'Medium';
+}
+
+function editTask(row) {
+  const cells = row.querySelectorAll('td');
+  document.getElementById('taskName').value = cells[0].textContent;
+  document.getElementById('startDate').value = cells[1].textContent;
+  document.getElementById('dueDate').value = cells[2].textContent;
+  document.getElementById('priority').value = cells[3].textContent;
+
+  row.remove();
+}
+
+  </script>
+</body>
+</html>
